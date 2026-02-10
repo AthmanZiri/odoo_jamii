@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_jamii_household,jamii.household,model_jamii_household,base.group_user,1,1,1,1
+access_jamii_location,jamii.location,model_jamii_location,base.group_user,1,1,1,1
+access_jamii_score_criteria,jamii.score.criteria,model_jamii_score_criteria,base.group_user,1,1,1,1
+access_jamii_score_option,jamii.score.option,model_jamii_score_option,base.group_user,1,1,1,1
+access_jamii_score_matrix,jamii.score.matrix,model_jamii_score_matrix,base.group_user,1,1,1,1
+access_jamii_payment_transaction,jamii.payment.transaction,model_jamii_payment_transaction,base.group_user,1,1,1,1
+access_jamii_household_property,jamii.household.property,model_jamii_household_property,base.group_user,1,1,1,1
+access_jamii_household_score,jamii.household.score,model_jamii_household_score,base.group_user,1,1,1,1
