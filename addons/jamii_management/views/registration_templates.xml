@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="registration_form" name="Jamii Registration Form">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Jamii Registration</t>
+            <t t-set="head">
+                <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+                <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+                <style>
+                    .wizard-step { display: none; }
+                    .wizard-step.active { display: block; animation: fadeIn 0.5s; }
+                    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+                    .progress-indicator { height: 8px; border-radius: 4px; background: #e9ecef; overflow: hidden; }
+                    .progress-bar-inner { height: 100%; background: var(--primary); transition: width 0.3s ease; }
+                    .step-number { width: 35px; height: 35px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 5px; }
+                    .step-item.active .step-number { background: var(--primary); color: white; }
+                    .step-item.completed .step-number { background: #28a745; color: white; }
+                    .step-item:not(.active):not(.completed) .step-number { background: #dee2e6; color: #6c757d; }
+                </style>
+            </t>
+
+            <div id="wrap" class="oe_structure oe_empty o_jamii_registration_form pb-5">
+                <div class="container mt-5">
+                    <div class="row">
+                        <div class="col-lg-10 offset-lg-1">
+                            <!-- Progress Header -->
+                            <div class="card shadow-sm border-0 rounded-4 mb-4">
+                                <div class="card-body p-4">
+                                    <div class="row text-center g-0">
+                                        <div class="col step-item active" data-step="1">
+                                            <div class="step-number">1</div>
+                                            <div class="small fw-bold">Household</div>
+                                        </div>
+                                        <div class="col step-item" data-step="2">
+                                            <div class="step-number">2</div>
+                                            <div class="small fw-bold">Members</div>
+                                        </div>
+                                        <div class="col step-item" data-step="3">
+                                            <div class="step-number">3</div>
+                                            <div class="small fw-bold">Properties</div>
+                                        </div>
+                                        <div class="col step-item" data-step="4">
+                                            <div class="step-number">4</div>
+                                            <div class="small fw-bold">Assessment</div>
+                                        </div>
+                                    </div>
+                                    <div class="progress-indicator mt-4">
+                                        <div class="progress-bar-inner" style="width: 25%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <form action="/jamii/register/submit" method="post" enctype="multipart/form-data" class="o_mark_required" id="jamii_reg_form">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                
+                                <!-- STEP 1: Household Info -->
+                                <div class="card shadow-lg border-0 rounded-4 wizard-step active" data-step="1">
+                                    <div class="card-body p-5">
+                                        <h3 class="fw-bold mb-4 text-primary"><i class="fa fa-home me-2"></i>Household Information</h3>
+                                        <div class="row g-4 mb-5">
+                                            <div class="col-md-6">
+                                                <label class="form-label fw-bold" for="name">Household Name / Jina la Kaya</label>
+                                                <input type="text" name="name" id="name" class="form-control form-control-lg" placeholder="e.g. Mzee Juma Family" required="1"/>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label fw-bold" for="location_id">Location / Neighborhood (Mtaa)</label>
+                                                <select name="location_id" id="location_id" class="form-select form-select-lg" required="1">
+                                                    <option value="">Select Location...</option>
+                                                    <t t-foreach="locations" t-as="loc">
+                                                        <option t-att-value="loc.id"><t t-esc="loc.name"/></option>
+                                                    </t>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <h4 class="fw-bold mb-4 text-secondary">Head of Household / Mkuu wa Kaya</h4>
+                                        <div class="row g-4 overflow-hidden">
+                                            <div class="col-md-4">
+                                                <label class="form-label fw-bold" for="head_name">Full Name / Jina Kamili</label>
+                                                <input type="text" name="head_name" id="head_name" class="form-control" placeholder="John Doe" required="1"/>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label fw-bold" for="head_id">ID Number / Nambari ya Kitambulisho</label>
+                                                <input type="text" name="head_id" id="head_id" class="form-control" placeholder="12345678" required="1"/>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label fw-bold" for="phone">Phone / Nambari ya Simu</label>
+                                                <input type="tel" name="phone" id="phone" class="form-control" placeholder="0712..." required="1"/>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mt-5 text-end border-top pt-4">
+                                            <button type="button" class="btn btn-primary btn-lg rounded-pill px-5 js_next_step">Next Step <i class="fa fa-arrow-right ms-2"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- STEP 2: Family Members -->
+                                <div class="card shadow-lg border-0 rounded-4 wizard-step" data-step="2">
+                                    <div class="card-body p-5">
+                                        <div class="d-flex align-items-center justify-content-between mb-4">
+                                            <h3 class="fw-bold text-primary mb-0"><i class="fa fa-users me-2"></i>Family Members</h3>
+                                            <button type="button" class="btn btn-outline-primary btn-sm rounded-pill js_add_member">
+                                                <i class="fa fa-plus me-1"></i> Add Member / Ongeza Mwanachama
+                                            </button>
+                                        </div>
+                                        <p class="text-muted mb-4 small">Add all people living in this household (Spouse, Children, Dependents).</p>
+                                        
+                                        <div class="table-responsive mb-5 border rounded-3 overflow-hidden">
+                                            <table class="table table-hover align-middle mb-0 js_members_table">
+                                                <thead class="table-light">
+                                                    <tr>
+                                                        <th>Full Name</th>
+                                                        <th>ID Number</th>
+                                                        <th>Phone</th>
+                                                        <th>Relation</th>
+                                                        <th style="width: 50px;"></th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <div class="mt-5 d-flex justify-content-between border-top pt-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg rounded-pill px-5 js_prev_step"><i class="fa fa-arrow-left me-2"></i> Back</button>
+                                            <button type="button" class="btn btn-primary btn-lg rounded-pill px-5 js_next_step">Next Step <i class="fa fa-arrow-right ms-2"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- STEP 3: Property Locations -->
+                                <div class="card shadow-lg border-0 rounded-4 wizard-step" data-step="3">
+                                    <div class="card-body p-5">
+                                        <h3 class="fw-bold mb-4 text-primary"><i class="fa fa-map-marker me-2"></i>Property Locations</h3>
+                                        <p class="text-muted small mb-3"><i class="fa fa-info-circle me-1"></i>Click on the map to mark your property locations in Mikindani. You can drag markers to adjust.</p>
+                                        
+                                        <div id="registration_map" style="height: 450px;" class="mb-4 rounded-4 shadow-sm border"></div>
+                                        
+                                        <div class="table-responsive mb-5 border rounded-3 overflow-hidden">
+                                            <table class="table table-hover align-middle mb-0 js_properties_table">
+                                                <thead class="table-light">
+                                                    <tr>
+                                                        <th>Property Title</th>
+                                                        <th>Latitude</th>
+                                                        <th>Longitude</th>
+                                                        <th style="width: 50px;"></th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <div class="mt-5 d-flex justify-content-between border-top pt-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg rounded-pill px-5 js_prev_step"><i class="fa fa-arrow-left me-2"></i> Back</button>
+                                            <button type="button" class="btn btn-primary btn-lg rounded-pill px-5 js_next_step">Next Step <i class="fa fa-arrow-right ms-2"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- STEP 4: Assessment -->
+                                <div class="card shadow-lg border-0 rounded-4 wizard-step" data-step="4">
+                                    <div class="card-body p-5">
+                                        <h3 class="fw-bold mb-4 text-primary"><i class="fa fa-pencil-square-o me-2"></i>Household Assessment / Tathmini ya Kaya</h3>
+                                        <p class="text-muted mb-5">Please answer carefully. This helps us grouping households fairly within Ghanahola.</p>
+                                        
+                                        <div class="row g-4 mb-5">
+                                            <t t-foreach="criteria" t-as="criterion">
+                                                <div class="col-12">
+                                                    <div class="p-4 border rounded-4 bg-light shadow-sm mb-4">
+                                                        <div class="row">
+                                                            <div class="col-md-4">
+                                                                <h5 class="fw-bold mb-2 text-dark">
+                                                                    <t t-esc="criterion.name"/> / <t t-esc="criterion.name_sw"/>
+                                                                </h5>
+                                                                <p class="small text-muted mb-3">
+                                                                    <t t-esc="criterion.description"/><br/>
+                                                                    <em class="opacity-75"><t t-esc="criterion.description_sw"/></em>
+                                                                </p>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <div class="row g-2">
+                                                                    <t t-foreach="criterion.option_ids" t-as="option">
+                                                                        <div class="col-md-12">
+                                                                            <div class="form-check p-3 border rounded-3 bg-white hover-shadow-sm transition-all shadow-sm">
+                                                                                <input class="form-check-input ms-0" type="radio" 
+                                                                                       t-att-name="'criteria_%s' % criterion.id" 
+                                                                                       t-att-id="'opt_%s' % option.id" 
+                                                                                       t-att-value="option.id" 
+                                                                                       required="1"/>
+                                                                                <label class="form-check-label ms-3 d-block" t-att-for="'opt_%s' % option.id">
+                                                                                    <span class="fw-bold"><t t-esc="option.name"/></span><br/>
+                                                                                    <span class="text-muted small"><t t-esc="option.name_sw"/></span>
+                                                                                </label>
+                                                                            </div>
+                                                                        </div>
+                                                                    </t>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </div>
+
+                                        <div class="mt-5 d-flex justify-content-between border-top pt-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg rounded-pill px-5 js_prev_step"><i class="fa fa-arrow-left me-2"></i> Back</button>
+                                            <button type="submit" class="btn btn-success btn-lg rounded-pill px-5 fw-bold shadow">Submit Registration <i class="fa fa-paper-plane ms-2"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="registration_success" name="Registration Success">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <section class="s_text_block pt100 pb100" data-snippet="s_text_block">
+                    <div class="container text-center">
+                        <div class="display-1 text-success mb-4 animate__animated animate__bounceIn">
+                            <i class="fa fa-check-circle-o"></i>
+                        </div>
+                        <h2 class="fw-bold display-4">Submitted! / Imewasilishwa!</h2>
+                        <p class="lead text-muted mb-5">
+                            Thank you, <t t-esc="name"/>. Your registration for <strong><t t-esc="household_name"/></strong> has been successfully submitted.
+                        </p>
+                        <div class="row justify-content-center">
+                            <div class="col-md-6 text-start">
+                                <div class="alert alert-success p-5 shadow-lg border-0 rounded-4">
+                                    <h5 class="alert-heading fw-bold mb-4"><i class="fa fa-info-circle me-2"></i>What Happens Next? / Nini Kinachofuata?</h5>
+                                    <ul class="list-unstyled">
+                                        <li class="mb-3"><i class="fa fa-check text-success me-2"></i> Application is sent for approval. / Maombi yametumwa kwa idhini.</li>
+                                        <li class="mb-3"><i class="fa fa-check text-success me-2"></i> You will receive a registration invoice soon. / Utapata ankara ya usajili hivi karibuni.</li>
+                                        <li><i class="fa fa-check text-success me-2"></i> Welcome to the Jamii Community! / Karibu kwenye Jamii!</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-5">
+                            <a href="/" class="btn btn-primary btn-lg rounded-pill px-5 shadow">Return Home / Rudi Nyumbani</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>

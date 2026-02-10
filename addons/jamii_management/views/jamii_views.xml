@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Categories and Top Menus -->
+        <menuitem id="jamii_root_menu" name="Jamii Management" web_icon="jamii_management,static/description/icon.png" action="action_jamii_dashboard" sequence="10"/>
+        
+        <!-- Views -->
+        <record id="view_jamii_household_form" model="ir.ui.view">
+            <field name="name">jamii.household.form</field>
+            <field name="model">jamii.household</field>
+            <field name="arch" type="xml">
+                <form string="Household">
+                    <header>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,registered,categorized"/>
+                        <button name="action_create_registration_invoice" string="Manual Reg Invoice" type="object" invisible="state != 'draft'"/>
+                        <button name="action_create_contribution_invoice" string="Manual Contrib Invoice" type="object" invisible="state != 'registered' or not grouping_category"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_members" type="object" class="oe_stat_button" icon="fa-users">
+                                <field name="dependents_count" widget="statinfo" string="Members"/>
+                            </button>
+                            <button name="action_view_contributions" type="object" class="oe_stat_button" icon="fa-money">
+                                <field name="contribution_count" widget="statinfo" string="Contributions"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1><field name="member_id" readonly="1"/></h1>
+                            <h2><field name="name" placeholder="Household Name"/></h2>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="head_partner_id"/>
+                                <field name="location_id"/>
+                                <field name="plot_number"/>
+                                <label for="latitude" string="Geolocation"/>
+                                <div class="o_address_format">
+                                    <field name="latitude" placeholder="Lat" class="o_address_city" style="width: 48%;"/>
+                                    <field name="longitude" placeholder="Long" class="o_address_city" style="width: 48%; margin-left: 4%;"/>
+                                </div>
+                            </group>
+                            <group>
+                                <field name="total_score"/>
+                                <field name="contribution_target"/>
+                                <field name="grouping_category"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Members" name="members">
+                                <field name="member_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="id_number"/>
+                                        <field name="phone"/>
+                                        <field name="is_household_head"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Properties" name="properties">
+                                <field name="property_ids">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="latitude"/>
+                                        <field name="longitude"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Assessment" name="assessment">
+                                <field name="score_line_ids">
+                                    <list readonly="1">
+                                        <field name="criteria_id"/>
+                                        <field name="option_id"/>
+                                        <field name="score"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_jamii_household_tree" model="ir.ui.view">
+            <field name="name">jamii.household.list</field>
+            <field name="model">jamii.household</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="member_id"/>
+                    <field name="name"/>
+                    <field name="head_partner_id"/>
+                    <field name="location_id"/>
+                    <field name="total_score"/>
+                    <field name="grouping_category"/>
+                    <field name="state" widget="badge"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Actions -->
+        <record id="action_jamii_household" model="ir.actions.act_window">
+            <field name="name">Households</field>
+            <field name="res_model">jamii.household</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="action_property_map" model="ir.actions.client">
+            <field name="name">Property Map</field>
+            <field name="tag">jamii_management.property_map</field>
+        </record>
+
+        <record id="action_jamii_payment_transaction" model="ir.actions.act_window">
+            <field name="name">API Transactions</field>
+            <field name="res_model">jamii.payment.transaction</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="action_jamii_dashboard" model="ir.actions.client">
+            <field name="name">Contribution Dashboard</field>
+            <field name="tag">jamii_management.contribution_dashboard</field>
+        </record>
+
+        <!-- Menus -->
+        <menuitem id="menu_jamii_dashboard_root" name="Dashboard" parent="jamii_root_menu" action="action_jamii_dashboard" sequence="1"/>
+        <menuitem id="menu_jamii_households" name="Households" parent="jamii_root_menu" action="action_jamii_household" sequence="10"/>
+        <menuitem id="menu_jamii_property_map" name="Property Map" parent="jamii_root_menu" action="action_property_map" sequence="20"/>
+        
+        <menuitem id="menu_jamii_financials" name="Financials" parent="jamii_root_menu" sequence="30"/>
+        <menuitem id="menu_jamii_payments" name="Payments" parent="menu_jamii_financials" action="account.action_account_payments" sequence="10"/>
+        <menuitem id="menu_jamii_invoices" name="Invoices" parent="menu_jamii_financials" action="account.action_move_out_invoice_type" sequence="20"/>
+        <menuitem id="menu_jamii_payment_transaction" name="API Transactions" parent="menu_jamii_financials" action="action_jamii_payment_transaction" sequence="30"/>
+        <menuitem id="menu_jamii_dashboard" name="Dashboard" parent="menu_jamii_financials" action="action_jamii_dashboard" sequence="40"/>
+
+        <menuitem id="menu_jamii_config" name="Configuration" parent="jamii_root_menu" sequence="100"/>
+        <menuitem id="menu_jamii_settings" 
+                  name="Settings" 
+                  parent="menu_jamii_config" 
+                  action="base_setup.action_general_configuration" 
+                  sequence="10"/>
+
+        <!-- Settings Inherit -->
+        <record id="res_config_settings_view_form_jamii" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit.jamii</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form" position="inside">
+                    <app string="Jamii Management" name="jamii_management">
+                        <block title="General Settings">
+                            <setting string="Registration Fee" help="Standard fee for new household registrations.">
+                                <field name="jamii_registration_fee"/>
+                            </setting>
+                        </block>
+                        <block title="Scoring &amp; Targets">
+                            <setting string="Category Targets" help="Configure contribution targets for each scoring category.">
+                                <div class="content-group">
+                                    <div class="mt16">
+                                        <button name="%(action_jamii_score_matrix)d" icon="fa-arrow-right" type="action" string="Configure Targets" class="btn-link"/>
+                                    </div>
+                                </div>
+                            </setting>
+                        </block>
+                    </app>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Other Master Data Views -->
+        <record id="view_jamii_location_tree" model="ir.ui.view">
+            <field name="name">jamii.location.list</field>
+            <field name="model">jamii.location</field>
+            <field name="arch" type="xml">
+                <list editable="bottom">
+                    <field name="name"/>
+                    <field name="code"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_jamii_location" model="ir.actions.act_window">
+            <field name="name">Locations</field>
+            <field name="res_model">jamii.location</field>
+            <field name="view_mode">list</field>
+        </record>
+        
+        <menuitem id="menu_jamii_location" name="Locations" parent="menu_jamii_config" action="action_jamii_location"/>
+
+        <record id="view_jamii_score_criteria_form" model="ir.ui.view">
+            <field name="name">jamii.score.criteria.form</field>
+            <field name="model">jamii.score.criteria</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="category"/>
+                        </group>
+                        <field name="option_ids">
+                            <list editable="bottom">
+                                <field name="name"/>
+                                <field name="score"/>
+                            </list>
+                        </field>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_jamii_score_criteria" model="ir.actions.act_window">
+            <field name="name">Scoring Criteria</field>
+            <field name="res_model">jamii.score.criteria</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="menu_jamii_score_criteria" name="Scoring Criteria" parent="menu_jamii_config" action="action_jamii_score_criteria"/>
+
+        <record id="view_jamii_score_matrix_tree" model="ir.ui.view">
+            <field name="name">jamii.score.matrix.list</field>
+            <field name="model">jamii.score.matrix</field>
+            <field name="arch" type="xml">
+                <list editable="bottom">
+                    <field name="name"/>
+                    <field name="min_score"/>
+                    <field name="max_score"/>
+                    <field name="grouping_category"/>
+                    <field name="target_amount" sum="Total Targets"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_jamii_score_matrix" model="ir.actions.act_window">
+            <field name="name">Scoring Matrix</field>
+            <field name="res_model">jamii.score.matrix</field>
+            <field name="view_mode">list</field>
+        </record>
+
+        <menuitem id="menu_jamii_score_matrix" name="Scoring Matrix" parent="menu_jamii_config" action="action_jamii_score_matrix"/>
+
+        <!-- Partner and Account Inherits -->
+        <record id="view_partner_form_jamii" model="ir.ui.view">
+            <field name="name">res.partner.form.jamii</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="action_view_partner_invoices" type="object" class="oe_stat_button" icon="fa-pencil-square-o" invisible="not jamii_household_id">
+                        <div class="o_stat_info"><span class="o_stat_text">Invoices</span></div>
+                    </button>
+                </xpath>
+                <field name="category_id" position="after">
+                    <field name="id_number"/>
+                    <field name="jamii_household_id" readonly="1"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="view_account_payment_form_jamii" model="ir.ui.view">
+            <field name="name">account.payment.form.jamii</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account.view_account_payment_form"/>
+            <field name="arch" type="xml">
+                <field name="partner_id" position="after">
+                    <field name="jamii_household_id"/>
+                    <field name="jamii_transaction_id" invisible="not jamii_transaction_id" readonly="1"/>
+                </field>
+            </field>
+        </record>
+    </data>
+</odoo>
