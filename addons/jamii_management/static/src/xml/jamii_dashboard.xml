@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="jamii_management.ContributionDashboard">
+        <div class="o_jamii_dashboard h-100 bg-light-gray p-4 overflow-auto overflow-hidden">
+            <div class="container-fluid">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <h2 class="fw-bold text-dark mb-0 animation__animated animation__fadeInLeft">
+                        <i class="fa fa-line-chart text-primary me-3"></i>Ghanahola Contribution Dashboard
+                    </h2>
+                    <div class="text-muted small">
+                         Last Updated: <t t-esc="state.lastUpdated"/>
+                    </div>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="row g-4 mb-5">
+                    <div class="col-md-3">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white border-start border-primary border-4 h-100 transition-all hover-translate-y">
+                            <div class="text-uppercase text-muted small fw-bold mb-1">Total Target</div>
+                            <div class="h2 fw-bold mb-0">KES <t t-esc="state.summary.totalTarget.toLocaleString()"/></div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white border-start border-success border-4 h-100 transition-all hover-translate-y">
+                            <div class="text-uppercase text-muted small fw-bold mb-1">Total Collected</div>
+                            <div class="h2 fw-bold mb-0">KES <t t-esc="state.summary.totalCollected.toLocaleString()"/></div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white border-start border-info border-4 h-100 transition-all hover-translate-y">
+                            <div class="text-uppercase text-muted small fw-bold mb-1">Completion</div>
+                            <div class="h2 fw-bold mb-0"><t t-esc="state.summary.completionRate.toFixed(1)"/>%</div>
+                        </div>
+                    </div>
+                     <div class="col-md-3">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white border-start border-warning border-4 h-100 transition-all hover-translate-y">
+                            <div class="text-uppercase text-muted small fw-bold mb-1">Active Households</div>
+                            <div class="h2 fw-bold mb-0"><t t-esc="state.summary.householdCount"/></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Breakdown -->
+                <h4 class="fw-bold mb-4"><i class="fa fa-users text-primary me-2"></i>Category Targets</h4>
+                <div class="row g-4 overflow-hidden">
+                    <t t-foreach="state.categories" t-as="cat" t-key="cat.id">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card border-0 shadow-lg rounded-4 overflow-hidden h-100 bg-white shadow-sm border">
+                                <div class="card-body p-4">
+                                    <h5 class="fw-bold mb-3 text-capitalize"><t t-esc="cat.name"/></h5>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="text-muted small">Progress</span>
+                                        <span class="fw-bold"><t t-esc="cat.rate.toFixed(1)"/>%</span>
+                                    </div>
+                                    <div class="progress rounded-pill mb-3" style="height: 10px;">
+                                        <div class="progress-bar bg-primary" role="progressbar" 
+                                             t-att-style="'width: ' + cat.rate + '%'" 
+                                             t-att-aria-valuenow="cat.rate" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                    <div class="row g-0 text-center border-top pt-3">
+                                        <div class="col-6 border-end">
+                                            <div class="text-muted small">Target</div>
+                                            <div class="fw-bold">KES <t t-esc="cat.target.toLocaleString()"/></div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="text-muted small">Actual</div>
+                                            <div class="fw-bold text-success">KES <t t-esc="cat.actual.toLocaleString()"/></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
