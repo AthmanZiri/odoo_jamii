@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="question_container_inherit_map_picker" inherit_id="survey.question_container">
+        <xpath expr="//div[@t-att-id='question.id']" position="attributes">
+            <attribute name="t-att-data-css-custom-class">question.css_custom_class</attribute>
+            <attribute name="t-class" add="#{question.css_custom_class or ''}" separator=" "/>
+        </xpath>
+    </template>
+</odoo>

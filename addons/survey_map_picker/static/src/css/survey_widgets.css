@@ -1,0 +1,24 @@
+#jamii_map {
+    border: 1px solid #dee2e6;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.jamii_members_table_ui th {
+    background-color: #f8f9fa;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.jamii_members_table_ui td {
+    padding: 0.5rem;
+}
+
+.jamii_members_table_ui .form-control {
+    border-color: #ced4da;
+    border-radius: 4px;
+}
+
+.jamii_members_table_ui .form-control:focus {
+    box-shadow: none;
+    border-color: #007bff;
+}

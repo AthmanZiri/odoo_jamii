@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="survey_question_form_inherit_map_picker" model="ir.ui.view">
+        <field name="name">survey.question.form.inherit.map.picker</field>
+        <field name="model">survey.question</field>
+        <field name="inherit_id" ref="survey.survey_question_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='question_type']" position="after">
+                <field name="css_custom_class"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
