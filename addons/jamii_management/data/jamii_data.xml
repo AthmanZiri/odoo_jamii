@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Sequence for Jamii Household -->
+        <record id="seq_jamii_household" model="ir.sequence">
+            <field name="name">Jamii Household ID</field>
+            <field name="code">jamii.household</field>
+            <field name="prefix">JM/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

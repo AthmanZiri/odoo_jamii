@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Housing & Infrastructure -->
+        <record id="criteria_walls" model="jamii.score.criteria">
+            <field name="name">Wall Material</field>
+            <field name="name_sw">Vifaa vya Kuta</field>
+            <field name="description">The primary material used for the construction of the household walls.</field>
+            <field name="description_sw">Vifaa vikuu vinavyotumika kwa ujenzi wa kuta za nyumba.</field>
+            <field name="category">housing</field>
+        </record>
+        <record id="opt_walls_high" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_walls"/>
+            <field name="name">Coral Stone / Cement Block</field>
+            <field name="name_sw">Mawe ya Matumbawe / Matofali ya Simenti</field>
+            <field name="score">3</field>
+        </record>
+        <record id="opt_walls_mid" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_walls"/>
+            <field name="name">Timber / Quality Iron Sheets</field>
+            <field name="name_sw">Mbao / Mabati ya Ubora</field>
+            <field name="score">2</field>
+        </record>
+        <record id="opt_walls_low" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_walls"/>
+            <field name="name">Mud / Wattle / Old Sheets</field>
+            <field name="name_sw">Udongo / Makuti / Mabati Mezee</field>
+            <field name="score">1</field>
+        </record>
+
+        <record id="criteria_roofing" model="jamii.score.criteria">
+            <field name="name">Roofing Material</field>
+            <field name="name_sw">Vifaa vya Paa</field>
+            <field name="description">The type of material used for the roof of the main dwelling.</field>
+            <field name="description_sw">Aina ya vifaa vinavyotumika kwa paa la nyumba kuu.</field>
+            <field name="category">housing</field>
+        </record>
+        <record id="opt_roof_high" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_roofing"/>
+            <field name="name">Tiles / Decra</field>
+            <field name="name_sw">Kigae / Decra</field>
+            <field name="score">3</field>
+        </record>
+        <record id="opt_roof_mid" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_roofing"/>
+            <field name="name">New Galvanized Iron</field>
+            <field name="name_sw">Mabati Mapya ya Mabati</field>
+            <field name="score">2</field>
+        </record>
+        <record id="opt_roof_low" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_roofing"/>
+            <field name="name">Makuti / Thatch / Leaking</field>
+            <field name="name_sw">Makuti / Nyasi / Inayovuja</field>
+            <field name="score">1</field>
+        </record>
+
+        <record id="criteria_sanitation" model="jamii.score.criteria">
+            <field name="name">Sanitation Facility</field>
+            <field name="name_sw">Vifaa vya Usafi</field>
+            <field name="description">The type of toilet facility available to the household.</field>
+            <field name="description_sw">Aina ya choo kinachopatikana kwa kaya.</field>
+            <field name="category">housing</field>
+        </record>
+        <record id="opt_san_high" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_sanitation"/>
+            <field name="name">Private Flush / Septic</field>
+            <field name="name_sw">Choo cha Maji Binafsi / Shimoni</field>
+            <field name="score">3</field>
+        </record>
+        <record id="opt_san_mid" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_sanitation"/>
+            <field name="name">Shared Pit Latrine</field>
+            <field name="name_sw">Choo cha Shimo cha Kushiriki</field>
+            <field name="score">2</field>
+        </record>
+        <record id="opt_san_low" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_sanitation"/>
+            <field name="name">No Latrine / Open</field>
+            <field name="name_sw">Hakuna Choo / Uwazi</field>
+            <field name="score">1</field>
+        </record>
+
+        <!-- Assets -->
+        <record id="criteria_assets_prod" model="jamii.score.criteria">
+            <field name="name">Productive Assets</field>
+            <field name="name_sw">Mali za Uzalishaji</field>
+            <field name="description">Key assets used for income generation (e.g., vehicles, boats, livestock).</field>
+            <field name="description_sw">Mali muhimu zinazotumika kwa uzalishaji wa kipato (mfano: magari, boti, mifugo).</field>
+            <field name="category">assets</field>
+        </record>
+        <record id="opt_prod_high" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_assets_prod"/>
+            <field name="name">Car / Large Fishing Boat</field>
+            <field name="name_sw">Gari / Boti Kubwa ya Uvuvi</field>
+            <field name="score">3</field>
+        </record>
+        <record id="opt_prod_mid" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_assets_prod"/>
+            <field name="name">Boda Boda / Livestock (Cows/Goats)</field>
+            <field name="name_sw">Boda Boda / Mifugo (Ng'ombe/Mbuzi)</field>
+            <field name="score">2</field>
+        </record>
+        <record id="opt_prod_low" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_assets_prod"/>
+            <field name="name">None / Small Poultry only</field>
+            <field name="name_sw">Hakuna / Kuku Wadogo tu</field>
+            <field name="score">1</field>
+        </record>
+
+        <record id="criteria_assets_dom" model="jamii.score.criteria">
+            <field name="name">Domestic Assets</field>
+            <field name="name_sw">Mali za Nyumbani</field>
+            <field name="description">Electrical and household appliances owned.</field>
+            <field name="description_sw">Vifaa vya umeme na nyumbani vinavyomilikiwa.</field>
+            <field name="category">assets</field>
+        </record>
+        <record id="opt_dom_high" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_assets_dom"/>
+            <field name="name">Refrigerator &amp; Gas Cooker</field>
+            <field name="name_sw">Friji na Jiko la Gesi</field>
+            <field name="score">3</field>
+        </record>
+        <record id="opt_dom_mid" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_assets_dom"/>
+            <field name="name">TV &amp; Smartphone</field>
+            <field name="name_sw">TV na Simu janja</field>
+            <field name="score">2</field>
+        </record>
+        <record id="opt_dom_low" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_assets_dom"/>
+            <field name="name">Basic Phone only</field>
+            <field name="name_sw">Simu ya Kawaida tu</field>
+            <field name="score">1</field>
+        </record>
+
+        <!-- Resilience -->
+        <record id="criteria_meals" model="jamii.score.criteria">
+            <field name="name">Food Security (Meals/Day)</field>
+            <field name="name_sw">Usalama wa Chakula (Milo/Siku)</field>
+            <field name="description">Frequency of meals consumed by the household on average.</field>
+            <field name="description_sw">Idadi ya milo inayotumiwa na kaya kwa wastani.</field>
+            <field name="category">resilience</field>
+        </record>
+        <record id="opt_meal_high" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_meals"/>
+            <field name="name">3 or more meals</field>
+            <field name="name_sw">Milo 3 au zaidi</field>
+            <field name="score">3</field>
+        </record>
+        <record id="opt_meal_mid" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_meals"/>
+            <field name="name">2 meals</field>
+            <field name="name_sw">Milo 2</field>
+            <field name="score">2</field>
+        </record>
+        <record id="opt_meal_low" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_meals"/>
+            <field name="name">1 meal or irregular</field>
+            <field name="name_sw">Mlo 1 au isiyo na msimamo</field>
+            <field name="score">1</field>
+        </record>
+
+        <record id="criteria_employment" model="jamii.score.criteria">
+            <field name="name">Employment Status</field>
+            <field name="name_sw">Hali ya Ajira</field>
+            <field name="description">The stability and type of income source for the main breadwinner.</field>
+            <field name="description_sw">Uthabiti na aina ya chanzo cha kipato kwa mtafutaji mkuu.</field>
+            <field name="category">resilience</field>
+        </record>
+        <record id="opt_emp_high" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_employment"/>
+            <field name="name">Permanent Salary / Stable Business</field>
+            <field name="name_sw">Mshahara wa Kudumu / Biashara Imara</field>
+            <field name="score">3</field>
+        </record>
+        <record id="opt_emp_mid" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_employment"/>
+            <field name="name">Casual Labor / Seasonal</field>
+            <field name="name_sw">Kibarua / Msimu</field>
+            <field name="score">2</field>
+        </record>
+        <record id="opt_emp_low" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_employment"/>
+            <field name="name">Unemployed / Elderly / Dependent</field>
+            <field name="name_sw">Hana Ajira / Mzee / Mtegemezi</field>
+            <field name="score">1</field>
+        </record>
+
+        <record id="criteria_education" model="jamii.score.criteria">
+            <field name="name">Education Support</field>
+            <field name="name_sw">Msaada wa Elimu</field>
+            <field name="description">The household's ability to consistently provide for education costs.</field>
+            <field name="description_sw">Uwezo wa kaya kutoa gharama za elimu kwa uthabiti.</field>
+            <field name="category">resilience</field>
+        </record>
+        <record id="opt_edu_high" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_education"/>
+            <field name="name">Ability to pay fees consistently</field>
+            <field name="name_sw">Uwezo wa kulipa karo kwa uthabiti</field>
+            <field name="score">3</field>
+        </record>
+        <record id="opt_edu_mid" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_education"/>
+            <field name="name">Occasional arrears but in school</field>
+            <field name="name_sw">Malimbikizo ya mara kwa mara lakini shuleni</field>
+            <field name="score">2</field>
+        </record>
+        <record id="opt_edu_low" model="jamii.score.option">
+            <field name="criteria_id" ref="criteria_education"/>
+            <field name="name">Often out of school / No support</field>
+            <field name="name_sw">Mara nyingi yuko nje ya shule / Hakuna msaada</field>
+            <field name="score">1</field>
+        </record>
+    </data>
+</odoo>

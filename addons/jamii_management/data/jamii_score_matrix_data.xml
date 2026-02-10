@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="matrix_vulnerable" model="jamii.score.matrix">
+            <field name="name">Vulnerable</field>
+            <field name="min_score">0</field>
+            <field name="max_score">15</field>
+            <field name="grouping_category">vulnerable</field>
+            <field name="target_amount">1200</field>
+        </record>
+
+        <record id="matrix_middle" model="jamii.score.matrix">
+            <field name="name">Middle Income</field>
+            <field name="min_score">16</field>
+            <field name="max_score">25</field>
+            <field name="grouping_category">middle</field>
+            <field name="target_amount">3000</field>
+        </record>
+
+        <record id="matrix_founding" model="jamii.score.matrix">
+            <field name="name">Founding Families</field>
+            <field name="min_score">26</field>
+            <field name="max_score">35</field>
+            <field name="grouping_category">founding</field>
+            <field name="target_amount">5000</field>
+        </record>
+
+        <record id="matrix_institution" model="jamii.score.matrix">
+            <field name="name">Institutions</field>
+            <field name="min_score">36</field>
+            <field name="max_score">100</field>
+            <field name="grouping_category">institution</field>
+            <field name="target_amount">10000</field>
+        </record>
+    </data>
+</odoo>
